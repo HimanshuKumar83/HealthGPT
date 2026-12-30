@@ -17,7 +17,9 @@ else:
 engine = create_async_engine(
     DATABASE_URL,
     echo=False if settings.ENVIRONMENT == "production" else True,
-    future=True
+    future=True,
+    pool_pre_ping=True,
+    pool_recycle=300,
 )
 
 
