@@ -3,7 +3,11 @@ from sqlalchemy.orm import declarative_base
 from app.core.config import settings #type: ignore
 
 # Ensure the database URL uses the async driver (psycopg for PostgreSQL, aiosqlite for SQLite)
-raw_url = str(settings.DATABASE_URL)
+raw_url = str(settings.DATABASE_URL).strip()
+if raw_url.startswith("psql "):
+    raw_url = raw_url[5:].strip()
+raw_url = raw_url.strip("'\"")
+
 if raw_url.startswith("postgres://"):
     DATABASE_URL = raw_url.replace("postgres://", "postgresql+psycopg://", 1)
 elif raw_url.startswith("postgresql://") and not raw_url.startswith("postgresql+psycopg://"):
